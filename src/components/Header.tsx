@@ -7,11 +7,8 @@ import { usePref } from "./Prefs";
 import { MenuIcon, MoonIcon, PauseIcon, PlayIcon, SunIcon } from "./Icons";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/issue", label: "The Issue" },
-  { href: "/cover", label: "The Cover" },
+  { href: "/", label: "Issues" },
   { href: "/editors", label: "Editors" },
-  { href: "/contributors", label: "Contributors" },
   { href: "/about", label: "About" },
 ];
 
@@ -36,8 +33,7 @@ export function Header() {
   }, [open]);
 
   const isCurrent = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/") ||
-      (href === "/issue" && pathname.startsWith("/read"));
+    href === "/" ? pathname === "/" || pathname.startsWith("/issues") : pathname === href || pathname.startsWith(href + "/");
 
   const night = theme === "night";
   const moving = motion === "on";
@@ -48,7 +44,7 @@ export function Header() {
         <Link href="/" className="brand">
           <span className="brand-mark" aria-hidden="true" />
           <span className="visually-hidden">KLS STEAM, home</span>
-          <small aria-hidden="true">Issue 1 · Winter 2026</small>
+          <small aria-hidden="true">A Literary Journal</small>
         </Link>
         <nav className="nav" aria-label="Main">
           <ul id="main-menu" className={open ? "open" : undefined}>

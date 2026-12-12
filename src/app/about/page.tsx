@@ -35,7 +35,7 @@ export default function AboutPage() {
         {issue.copyright.map((c) => (
           <p key={c}>{c}</p>
         ))}
-        <p>Cover Art: <Link href="/cover"><em>Dreamscapes</em></Link> by Isha Ghosh, Class of 2027. Acrylic, 2024.</p>
+        <p>Cover Art: <Link href="/issues/1/about-the-cover"><em>Dreamscapes</em></Link> by Isha Ghosh, Class of 2027. Acrylic, 2024.</p>
       </div>
     </>
   );

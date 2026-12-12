@@ -33,7 +33,7 @@ export function PersonCard({ person, headingLevel = 2 }: { person: Person; headi
             return (
               <span key={slug}>
                 {i > 0 && ", "}
-                <Link href={`/read/${slug}`}>{piece.kind === "letter" ? piece.title : `“${piece.title}”`}</Link>
+                <Link href={`/issues/1/${slug}`}>{piece.kind === "letter" ? piece.title : `“${piece.title}”`}</Link>
               </span>
             );
           })}
@@ -41,7 +41,7 @@ export function PersonCard({ person, headingLevel = 2 }: { person: Person; headi
       )}
       {person.slug === "isha-ghosh" && (
         <p className="works">
-          In this issue: <Link href="/cover">the cover, <em>Dreamscapes</em></Link>
+          In this issue: <Link href="/issues/1/about-the-cover">the cover, <em>Dreamscapes</em></Link>
         </p>
       )}
     </article>

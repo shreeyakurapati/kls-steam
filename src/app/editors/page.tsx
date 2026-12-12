@@ -32,7 +32,7 @@ export default function EditorsPage() {
             </p>
             <h2 id="note-cta">Read their Editors&rsquo; Note</h2>
             <p>&ldquo;Ask yourself: what might your dreams be telling you?&rdquo;</p>
-            <Link className="btn btn-solid" href="/read/editors-note">Open the note</Link>
+            <Link className="btn btn-solid" href="/issues/1/editors-note">Open the note</Link>
           </div>
         </section>
       </div>

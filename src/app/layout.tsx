@@ -56,9 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <nav aria-label="Footer">
               <ul>
-                <li><Link href="/issue">Read Issue 1</Link></li>
+                <li><Link href="/">All issues</Link></li>
                 <li><Link href="/editors">Editors</Link></li>
-                <li><Link href="/contributors">Contributors</Link></li>
+                
                 <li><Link href="/about">About &amp; masthead</Link></li>
               </ul>
             </nav>
