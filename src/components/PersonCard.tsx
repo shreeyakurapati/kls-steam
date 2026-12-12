@@ -1,0 +1,49 @@
+import Link from "next/link";
+import type { Person } from "@/content/issue";
+import { getPiece } from "@/content/issue";
+import { Rich } from "./Rich";
+
+function initials(name: string) {
+  if (name === "Anonymous") return "?";
+  return name.split(" ").map((n) => n[0]).join("").slice(0, 2);
+}
+
+export function PersonCard({ person, headingLevel = 2 }: { person: Person; headingLevel?: 2 | 3 }) {
+  const H = headingLevel === 2 ? "h2" : "h3";
+  return (
+    <article className="person reveal" id={person.slug} aria-labelledby={`${person.slug}-name`} tabIndex={-1}>
+      <div className="avatar" aria-hidden="true">{initials(person.name)}</div>
+      {person.role && <p className="role">{person.role}</p>}
+      <H id={`${person.slug}-name`}>{person.name}</H>
+      {person.bio.length ? (
+        person.bio.map((b, i) => (
+          <p key={i}>
+            <Rich text={b} />
+          </p>
+        ))
+      ) : (
+        <p className="empty">A bio for {person.name} wasn&rsquo;t available for this issue.</p>
+      )}
+      {person.works.length > 0 && (
+        <p className="works">
+          In this issue:{" "}
+          {person.works.map((slug, i) => {
+            const piece = getPiece(slug);
+            if (!piece) return null;
+            return (
+              <span key={slug}>
+                {i > 0 && ", "}
+                <Link href={`/read/${slug}`}>{piece.kind === "letter" ? piece.title : `“${piece.title}”`}</Link>
+              </span>
+            );
+          })}
+        </p>
+      )}
+      {person.slug === "isha-ghosh" && (
+        <p className="works">
+          In this issue: <Link href="/cover">the cover, <em>Dreamscapes</em></Link>
+        </p>
+      )}
+    </article>
+  );
+}

@@ -1,0 +1,24 @@
+{
+  "name": "kls-steam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KLS STEAM: A Literary Journal from Khan Lab School. Website for Issue 1 (Winter 2026), theme: dreams.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
