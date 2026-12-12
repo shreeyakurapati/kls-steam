@@ -1,7 +1,7 @@
 import type { Piece } from "@/content/issue";
 import { Rich } from "./Rich";
 
-function Stanzas({ text }: { text: string }) {
+export function Stanzas({ text }: { text: string }) {
   const stanzas = text.split(/\n\s*\n/);
   return (
     <>

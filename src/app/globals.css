@@ -502,3 +502,175 @@ section.block.alt { background: color-mix(in srgb, var(--navy) 7%, var(--paper))
   .book-nav .where { grid-column: 1 / -1; grid-row: 1; }
   .book-title { order: 3; width: 100%; }
 }
+
+/* ---------- Flip book ---------- */
+.flip-shell { padding: 1rem 0 1rem; overflow-x: clip; }
+.flip-shell .book-bar { margin-bottom: .25rem; }
+.flipbook-wrap { display: flex; flex-direction: column; align-items: center; }
+.flipbook {
+  --paper-page: #fdfcf8; --page-ink: #1d2130; --page-muted: #4f5667;
+  --pw: min(calc((100vw - 3rem) / 2), calc((100vh - 285px) * .8), 640px);
+  width: calc(var(--pw) * 2); height: calc(var(--pw) * 1.25);
+  margin: 1.25rem auto 1rem; perspective: 3600px; position: relative;
+}
+.flipbook.zoomed { --pw: min(calc((100vw - 3rem) / 2), 780px); }
+.flipbook.single {
+  --pw: min(calc(100vw - 1.5rem), 560px);
+  width: var(--pw); height: min(calc(var(--pw) * 1.25), calc(100svh - 210px)); min-height: 420px;
+}
+.flipbook::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: 0; border-radius: 6px;
+  box-shadow: 0 2px 4px rgb(15 18 30 / 12%), 0 22px 50px rgb(15 18 30 / 28%);
+  transition: left .9s cubic-bezier(.45,.05,.3,1), right .9s cubic-bezier(.45,.05,.3,1);
+}
+.flipbook.spread.at-start::before, .flipbook.spread.at-end::before { left: 25%; right: 25%; }
+.flipbook .book { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.45,.05,.3,1); }
+.flipbook.spread.at-start .book { transform: translateX(-25%); }
+.flipbook.spread.at-end .book { transform: translateX(25%); }
+
+.leaf {
+  position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
+  transform-origin: left center; transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.45,.05,.3,1);
+}
+.leaf.turned { transform: rotateY(-180deg); }
+.leaf.solo { left: 0; width: 100%; }
+
+.face {
+  position: absolute; inset: 0; overflow: hidden; container-type: inline-size;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--paper-page); color: var(--page-ink);
+  border-radius: 0 6px 6px 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 6%);
+}
+.face.back { transform: rotateY(180deg); border-radius: 6px 0 0 6px; }
+.single .face { border-radius: 4px 8px 8px 4px; }
+.face.tone-navy { background: var(--navy); }
+.face.tone-cover { background: #e9edf1; }
+/* the gutter's shadow, where pages meet the spine */
+.spread .face.front::before, .spread .face.back::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+}
+.spread .face.front::before { background: linear-gradient(90deg, rgb(0 0 0 / 16%), rgb(0 0 0 / 4%) 4%, transparent 9%); }
+.spread .face.back::before { background: linear-gradient(270deg, rgb(0 0 0 / 16%), rgb(0 0 0 / 4%) 4%, transparent 9%); }
+.spread .leaf:not(.turned) .face.front, .spread .leaf.turned .face.back { cursor: pointer; }
+.spread.at-end .leaf .face.back { cursor: default; }
+
+/* light sweeping across a page as it turns */
+.leaf.flipping .face::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 35%) 45%, rgb(0 0 0 / 22%) 100%);
+  animation: page-shade .9s ease-in-out;
+}
+@keyframes page-shade { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the corner of the right-hand page curls up when you hover it */
+.curl {
+  position: absolute; right: 0; bottom: 0; width: 0; height: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(315deg, transparent 50%, #e6e1d6 50%, #fbf9f4 78%);
+  box-shadow: -3px -3px 8px rgb(0 0 0 / 14%);
+  border-top-left-radius: 2px; transition: width .3s ease, height .3s ease;
+}
+.spread:not(.at-end) .leaf:not(.turned) .face.front:hover .curl { width: 10cqw; height: 10cqw; }
+
+/* one page at a time: the old page turns away to reveal the new one */
+.leaf.ghost { z-index: 5; transform-origin: left center; }
+.leaf.ghost.next { animation: ghost-next .9s cubic-bezier(.45,.05,.3,1) forwards; }
+.leaf.ghost.prev { transform-origin: right center; animation: ghost-prev .9s cubic-bezier(.45,.05,.3,1) forwards; }
+@keyframes ghost-next { to { transform: rotateY(-100deg); opacity: .2; } }
+@keyframes ghost-prev { to { transform: rotateY(100deg); opacity: .2; } }
+
+.still .book, .still .leaf { transition: none !important; }
+
+/* ----- Printed page typography (sizes follow the page width, like print) ----- */
+.page-inner {
+  position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain;
+  padding: 8.5cqw 8.5cqw 10cqw; font-size: 2.3cqw; line-height: 1.38;
+}
+.tone-cover .page-inner { padding: 0; overflow: hidden; }
+.pp-cover { width: 100%; height: 100%; object-fit: cover; }
+.page-inner h2 { font-weight: 400; margin: 0; }
+.page-inner p { margin: 0 0 .9em; }
+.page-inner a { color: var(--page-ink); }
+.page-inner :focus-visible { outline-color: #1f5fd1; }
+
+.pp-titlepage { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 18cqw; }
+.pp-titlepage h2 { font-size: 7cqw; letter-spacing: .01em; }
+.pp-titlepage .pp-sub { font-style: italic; font-size: 3.6cqw; margin-top: 1.5cqw; }
+.pp-titlepage .pp-issue { font-size: 2.6cqw; margin-top: 10cqw; }
+.pp-titlepage .pp-by { margin-top: auto; font-size: 2.6cqw; }
+
+.pp-small { font-size: 1.95cqw; line-height: 1.45; }
+.pp-small p { margin: 0 0 1.4em; }
+
+.pp-toc h2 { text-align: center; font-size: 4.2cqw; margin-bottom: 6cqw; }
+.pp-toc ol { list-style: none; margin: 0; padding: 0; }
+.pp-toc li { margin: 0 0 3.2cqw; }
+.pp-toc a { display: flex; align-items: baseline; gap: 1cqw; text-decoration: none; font-size: 2.5cqw; }
+.pp-toc a:hover span:first-child { text-decoration: underline; }
+.pp-toc .dots { flex: 1; border-bottom: 1px dotted currentColor; opacity: .7; }
+
+.pp-note { font-size: 2.05cqw; line-height: 1.38; }
+.pp-note h2 { font-size: 4cqw; margin-bottom: 6cqw; }
+.pp-note p { text-indent: 2em; }
+.pp-note p.salutation { text-indent: 0; margin-bottom: 1.6em; }
+.pp-note .signoff { text-align: right; text-indent: 0; margin-top: 1.4em; }
+
+.pp-poem { display: grid; grid-template-columns: 27% 1fr; gap: 4cqw; }
+.pp-side { padding-top: .1em; }
+.pp-title { font-size: 4cqw; line-height: 1.2; }
+.pp-author { margin-top: 5cqw !important; }
+.pp-epigraph { font-style: italic; font-size: .85em; margin: 1.2cqw 0 0 !important; }
+.pp-lines .stanza { margin: 0 0 1.1em; }
+.pp-lines .line, .pp-section .line { display: block; padding-left: 1em; text-indent: -1em; }
+.pp-lines .line.indent { padding-left: 3em; }
+.pp-section { margin-bottom: .4em; }
+.pp-num { display: block; }
+.pp-section .stanza { margin: 0 0 .8em; }
+.page-inner .running-head { font-weight: 400; font-style: italic; font-size: 1.6cqw; color: var(--page-muted); position: absolute; top: 4cqw; left: 8.5cqw; margin: 0 !important; }
+
+.pp-stacked .pp-author { margin: 4cqw 0 7cqw !important; }
+.pp-stacked .pp-title { font-size: 4cqw; }
+
+.pp-prose { font-size: 2.05cqw; line-height: 1.4; }
+.pp-prose .pp-title { margin-bottom: 4cqw; }
+.pp-prose .pp-author { margin: 0 0 6cqw !important; }
+.pp-about-cover, .pp-bios { font-size: 1.95cqw; }
+.pp-about-cover img { width: 100%; height: auto; margin: 2cqw 0 1cqw; }
+.pp-about-cover .caption { font-size: .85em; }
+
+.folio-print { position: absolute; bottom: 4.5cqw; font-size: 1.8cqw; color: var(--page-muted); }
+.folio-print.left { left: 7cqw; }
+.folio-print.right { right: 7cqw; }
+
+/* phones: one page, bigger type, the page scrolls if it has to */
+.single .page-inner { font-size: 4.3cqw; padding: 8cqw 7cqw 12cqw; }
+.single .tone-cover .page-inner { padding: 0; }
+.single .pp-poem { display: block; }
+.single .pp-side { margin-bottom: 5cqw; }
+.single .pp-title, .single .pp-note h2, .single .pp-toc h2 { font-size: 7cqw; }
+.single .pp-author { margin-top: 2cqw !important; }
+.single .pp-note, .single .pp-prose, .single .pp-small, .single .pp-about-cover, .single .pp-bios { font-size: 4cqw; }
+.single .pp-toc a { font-size: 4.3cqw; }
+.single .pp-titlepage h2 { font-size: 11cqw; }
+.single .pp-titlepage .pp-sub { font-size: 6cqw; }
+.single .pp-titlepage .pp-issue, .single .pp-titlepage .pp-by { font-size: 4.5cqw; }
+.single .page-inner .running-head { font-size: 3cqw; top: 3cqw; left: 7cqw; }
+.single .folio-print { position: static; display: block; text-align: center; font-size: 3.4cqw; margin-top: 4cqw; }
+
+.flip-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: .25rem; }
+.flip-controls .btn { min-height: 46px; }
+.flip-controls .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.flip-status { margin: 0; min-width: 16ch; text-align: center; color: var(--muted); font-size: 1rem; max-width: 40ch; }
+.flip-extras { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: center; margin-top: 1rem; font-size: 1rem; color: var(--muted); }
+.flip-extras select {
+  min-height: 44px; border-radius: 999px; border: 1px solid var(--muted); padding: 0 1rem;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; max-width: 70vw;
+}
+.flip-extras a { min-height: 44px; display: inline-flex; align-items: center; }
+.flip-tip { font-size: .95rem; }
+@media (max-width: 899px) {
+  .flip-tip { display: none; }
+  .flip-controls { display: grid; grid-template-columns: 1fr 1fr; width: min(560px, 100% - 1.5rem); gap: .6rem; }
+  .flip-status { grid-column: 1 / -1; grid-row: 1; max-width: none; }
+  .flip-controls .btn { justify-content: center; }
+}

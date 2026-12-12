@@ -4,7 +4,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      { source: "/issues/:id", destination: "/issues/:id/cover", permanent: false },
       // Links from the first version of the site.
       { source: "/issue", destination: "/issues/1/contents", permanent: true },
       { source: "/read/:slug", destination: "/issues/1/:slug", permanent: true },

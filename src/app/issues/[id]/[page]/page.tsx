@@ -171,8 +171,8 @@ export default async function IssuePageRoute({ params }: PageProps<"/issues/[id]
   return (
     <div className={`reader-shell${current.type === "cover" ? " is-cover" : ""}`}>
       <div className="book-bar">
-        <Link href="/" className="back-link"><span aria-hidden="true">&larr;</span> All issues</Link>
-        <p className="book-title">Issue {issue.number} · {issue.season} · {issue.theme}</p>
+        <Link href={`/issues/${issue.id}#page-1`} className="back-link"><span aria-hidden="true">&larr;</span> Flip book view</Link>
+        <p className="book-title">Issue {issue.number} · {issue.season} · Plain text view</p>
         <PagesMenu issueId={issue.id} current={current.slug} pages={issue.pages.map((p) => ({ slug: p.slug, label: p.label }))} />
       </div>
       <article className={`book-page type-${current.type}`} aria-label={`Page ${index + 1}: ${current.label}`}>
