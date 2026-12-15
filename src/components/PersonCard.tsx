@@ -3,6 +3,11 @@ import type { Person } from "@/content/issue";
 import { getPiece } from "@/content/issue";
 import { Rich } from "./Rich";
 
+const piecePage: Record<string, number> = {
+  "editors-note": 7, hamartia: 8, underbrush: 10, "the-approach": 11,
+  "13-ways-of-looking-at-dust": 12, "a-chaotic-friday": 15,
+};
+
 function initials(name: string) {
   if (name === "Anonymous") return "?";
   return name.split(" ").map((n) => n[0]).join("").slice(0, 2);
@@ -33,7 +38,7 @@ export function PersonCard({ person, headingLevel = 2 }: { person: Person; headi
             return (
               <span key={slug}>
                 {i > 0 && ", "}
-                <Link href={`/issues/1/${slug}`}>{piece.kind === "letter" ? piece.title : `“${piece.title}”`}</Link>
+                <Link href={`/issues/1#page-${piecePage[slug] ?? 1}`}>{piece.kind === "letter" ? piece.title : `“${piece.title}”`}</Link>
               </span>
             );
           })}
@@ -41,7 +46,7 @@ export function PersonCard({ person, headingLevel = 2 }: { person: Person; headi
       )}
       {person.slug === "isha-ghosh" && (
         <p className="works">
-          In this issue: <Link href="/issues/1/about-the-cover">the cover, <em>Dreamscapes</em></Link>
+          In this issue: <Link href="/issues/1#page-17">the cover, <em>Dreamscapes</em></Link>
         </p>
       )}
     </article>

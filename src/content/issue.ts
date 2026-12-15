@@ -25,7 +25,7 @@ export const issue = {
   subtitle: "A Literary Journal",
   number: 1,
   season: "Winter 2026",
-  theme: "Dreams",
+  theme: "Universes at Night",
   school: "Khan Lab School",
   place: "Mountain View, California",
   prompt:

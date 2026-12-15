@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePref } from "./Prefs";
 
@@ -8,8 +7,6 @@ export interface FlipPage {
   label: string;
   content: ReactNode;
   tone?: "paper" | "navy" | "cover";
-  /** The matching page in the plain text view. */
-  textHref?: string;
 }
 
 const FLIP_MS = 900;
@@ -46,7 +43,6 @@ export function FlipBook({ pages, title }: { pages: FlipPage[]; title: string })
   const [single, setSingle] = useState<{ from: number; dir: "next" | "prev" } | null>(null); // single-page mode animation
   const timer = useRef<number | undefined>(undefined);
   const statusId = useId();
-  const [zoomed, setZoomed] = useState(false);
 
   // Spread k shows pages 2k-1 (left) and 2k (right).
   const spread = Math.floor((p + 1) / 2);
@@ -167,13 +163,12 @@ export function FlipBook({ pages, title }: { pages: FlipPage[]; title: string })
       ? `Pages ${visible[0] + 1} and ${visible[1] + 1} of ${total}: ${pages[visible[0]].label}, ${pages[visible[1]].label}`
       : `Page ${visible[0] + 1} of ${total}: ${pages[visible[0]].label}`
     : `Page ${p + 1} of ${total}: ${pages[p].label}`;
-  const textHref = [...visible].reverse().map((i) => pages[i]?.textHref).find(Boolean);
 
   return (
     <div className="flipbook-wrap">
       <h1 className="visually-hidden">{title}</h1>
       <div
-        className={`flipbook ${wide ? "spread" : "single"} ${atStart ? "at-start" : ""} ${atEnd ? "at-end" : ""} ${animate ? "" : "still"} ${zoomed && wide ? "zoomed" : ""}`}
+        className={`flipbook ${wide ? "spread" : "single"} ${atStart ? "at-start" : ""} ${atEnd ? "at-end" : ""} ${animate ? "" : "still"}`}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
       >
@@ -222,12 +217,6 @@ export function FlipBook({ pages, title }: { pages: FlipPage[]; title: string })
             ))}
           </select>
         </label>
-        {wide && (
-          <button type="button" className="btn btn-outline" aria-pressed={zoomed} onClick={() => setZoomed((z) => !z)}>
-            Bigger pages
-          </button>
-        )}
-        {textHref && <Link href={textHref}>Read these pages as plain text</Link>}
         <span className="flip-tip">Tip: click a page, swipe, or use the &larr; &rarr; keys.</span>
       </div>
     </div>

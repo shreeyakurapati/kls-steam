@@ -7,7 +7,6 @@ import { contributors, editors, editorsNote, issue, pieces } from "@/content/iss
 /* Issue 1 laid out page for page as in the printed journal (8 x 10 in, 20 pages). */
 
 const [hamartia, underbrush, approach, dust, friday] = pieces;
-const text = (slug: string) => `/issues/1/${slug}`;
 
 function Folio({ n, side }: { n: number; side: "left" | "right" }) {
   return <span className={`folio-print ${side}`} aria-label={`Printed page ${n}`}>{n}</span>;
@@ -61,7 +60,6 @@ export const issue1Pages: FlipPage[] = [
         sizes="(max-width: 900px) 92vw, 45vw"
       />
     ),
-    textHref: text("cover"),
   },
   { label: "Inside front cover", tone: "navy", content: null },
   {
@@ -74,7 +72,6 @@ export const issue1Pages: FlipPage[] = [
         <p className="pp-by">by students of Khan Lab School</p>
       </div>
     ),
-    textHref: text("masthead"),
   },
   {
     label: "Masthead and copyright",
@@ -90,7 +87,6 @@ export const issue1Pages: FlipPage[] = [
         <p>Cover Art: <em>Dreamscapes</em> by Isha Ghosh, Class of 2027. Acrylic, 2024.</p>
       </div>
     ),
-    textHref: text("masthead"),
   },
   {
     label: "Table of Contents",
@@ -120,7 +116,6 @@ export const issue1Pages: FlipPage[] = [
         </ol>
       </div>
     ),
-    textHref: text("contents"),
   },
   { label: "Blank page", content: null },
   {
@@ -135,7 +130,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={1} side="right" />
       </div>
     ),
-    textHref: text("editors-note"),
   },
   {
     label: "“Hamartia” by Amelia Pai",
@@ -147,7 +141,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={2} side="left" />
       </>
     ),
-    textHref: text("hamartia"),
   },
   {
     label: "“Hamartia”, continued",
@@ -160,7 +153,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={3} side="right" />
       </>
     ),
-    textHref: text("hamartia"),
   },
   {
     label: "“Underbrush” by Sitara Gopal",
@@ -172,7 +164,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={4} side="left" />
       </>
     ),
-    textHref: text("underbrush"),
   },
   {
     label: "“The Approach” by Anonymous",
@@ -184,7 +175,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={5} side="right" />
       </div>
     ),
-    textHref: text("the-approach"),
   },
   {
     label: "“13 Ways of Looking at Dust” by Tima Steuck",
@@ -196,7 +186,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={6} side="left" />
       </>
     ),
-    textHref: text("13-ways-of-looking-at-dust"),
   },
   {
     label: "“13 Ways of Looking at Dust”, continued",
@@ -207,7 +196,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={7} side="right" />
       </>
     ),
-    textHref: text("13-ways-of-looking-at-dust"),
   },
   {
     label: "“13 Ways of Looking at Dust”, continued",
@@ -218,7 +206,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={8} side="left" />
       </>
     ),
-    textHref: text("13-ways-of-looking-at-dust"),
   },
   {
     label: "“A Chaotic Friday” by Khushi Thakkar",
@@ -230,7 +217,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={9} side="right" />
       </div>
     ),
-    textHref: text("a-chaotic-friday"),
   },
   {
     label: "“A Chaotic Friday”, continued",
@@ -241,7 +227,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={10} side="left" />
       </div>
     ),
-    textHref: text("a-chaotic-friday"),
   },
   {
     label: "About the Cover",
@@ -255,7 +240,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={11} side="right" />
       </div>
     ),
-    textHref: text("about-the-cover"),
   },
   {
     label: "Contributor Bios",
@@ -271,7 +255,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={12} side="left" />
       </div>
     ),
-    textHref: text("contributors"),
   },
   {
     label: "Editors’ Bios",
@@ -290,7 +273,6 @@ export const issue1Pages: FlipPage[] = [
         <Folio n={13} side="right" />
       </div>
     ),
-    textHref: text("editors"),
   },
   { label: "Back cover", tone: "navy", content: null },
 ];

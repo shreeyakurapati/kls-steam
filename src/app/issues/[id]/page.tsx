@@ -30,7 +30,7 @@ export default async function IssueBook({ params }: PageProps<"/issues/[id]">) {
       <div className="book-bar container">
         <Link href="/" className="back-link"><span aria-hidden="true">&larr;</span> All issues</Link>
         <p className="book-title">Issue {issue.number} · {issue.season} · {issue.theme}</p>
-        <Link href={`/issues/${issue.id}/cover`} className="back-link">Plain text view</Link>
+        <span aria-hidden="true" style={{ width: "6rem" }} />
       </div>
       <FlipBook pages={pages} title={`KLS STEAM, Issue ${issue.number}, ${issue.season}: flip book`} />
     </div>

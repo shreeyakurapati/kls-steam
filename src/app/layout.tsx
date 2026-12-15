@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     template: "%s | KLS STEAM",
   },
   description:
-    "KLS STEAM is a student literary journal from Khan Lab School. Issue 1, Winter 2026: dreams. Poems, prose and art by students.",
+    "KLS STEAM is a student literary journal from Khan Lab School. Issue 1, Winter 2026: Universes at Night. Poems, prose and art by students.",
   openGraph: {
     title: "KLS STEAM: A Literary Journal",
-    description: "Issue 1, Winter 2026: dreams. Poems, prose and art by students of Khan Lab School.",
+    description: "Issue 1, Winter 2026: Universes at Night. Poems, prose and art by students of Khan Lab School.",
     images: [{ url: "/images/dreamscapes.jpg", width: 1494, height: 566, alt: "Dreamscapes, acrylic painting by Isha Ghosh" }],
     type: "website",
   },
